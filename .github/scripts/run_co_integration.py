@@ -30,9 +30,9 @@ def parse_args() -> argparse.Namespace:
     """Parse command-line arguments."""
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--capsule-id", required=True, help="Code Ocean Capsule id.")
-    parser.add_argument("--commit", required=True, help="Commit under test.")
+    parser.add_argument("--commit", required=True, help="Commit hash to test.")
     parser.add_argument("--data-asset-ids", type=json.loads, default=[], help="JSON array of data asset ids.")
-    parser.add_argument("--commit-param", default="test_commit", help="Capsule parameter that receives the commit.")
+    parser.add_argument("--commit-param", default="commit", help="Capsule parameter that receives the commit.")
     parser.add_argument("--timeout-minutes", type=float, default=330, help="Maximum run time to wait.")
     parser.add_argument("--cancel-on-failure", action='store_true', help="Cancel remaining runs on failure.")
     parser.add_argument("--log-file", default="output", help="File to write logs to.")
